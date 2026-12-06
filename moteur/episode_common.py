@@ -1,6 +1,8 @@
 """Aides communes aux épisodes du lot 2."""
 import os, json
-from scripts_lot2 import EPISODES
+from scripts_lot2 import EPISODES as _E2
+from scripts_lot3 import EPISODES as _E3
+EPISODES = _E2 + _E3
 _VD = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vdur.json')))
 
 def episode(eid):
