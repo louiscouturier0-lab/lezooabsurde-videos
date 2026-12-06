@@ -96,6 +96,8 @@ local function makeChar(name, torso, legs, skin)
 	m.Name = name
 	m.HumanoidRootPart.Anchored = true
 	m.Humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	m.Humanoid.DisplayName = " "
+	m.Humanoid.NameDisplayDistance = 0
 	m.Humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
 	for _, p in ipairs(m:GetDescendants()) do if p:IsA("BasePart") then p.CanCollide = false end end
 	local an = m:FindFirstChild("Animate"); if an then an:Destroy() end

@@ -99,13 +99,13 @@ RunService.RenderStepped:Connect(function()
 		B[2].CFrame = C(0, -50, 0); B[3].CFrame = C(0, -50, 0)
 		place(kevin, 6, -20, 20, 0)
 		setVis(towers, "L", 0); setVis(towers, "K", 0)
-		cam.CFrame = shot(V(x - 2, 7, -22), V(x + 2, 4, 0), V(-4, 7, -19), V(-2, 4, 0), lt / (S[2] - S[1]))
+		cam.CFrame = shot(V(x, 6.5, -20), V(x, 4, 0), V(-6, 6.5, -18), V(-6, 4, 0), lt / (S[2] - S[1]))
 	elseif t < S[3] then -- S1 : premier et deuxième bloc
 		local lt = t - S[2]
 		place(lucas, -6, 0, 0, -0.6)
 		setAnim(LA, lt > 2.4 and "cheer" or "idle")
 		drop(1, t, S[2] + 0.3, 1, 2); drop(2, t, S[2] + 1.6, 5.2, 2); B[3].CFrame = C(0, -50, 0)
-		cam.CFrame = shot(V(-2, 6, -15), V(0, 3, 1), V(-1, 5.5, -12.5), V(1, 3, 1), lt / (S[3] - S[2]))
+		cam.CFrame = shot(V(-2.5, 7, -20), V(-2.5, 3.2, 1), V(-2.5, 6.5, -17), V(-2.5, 3.2, 1), lt / (S[3] - S[2]))
 	elseif t < S[4] then -- S2 : Kévin derrière la haie
 		local lt = t - S[3]
 		local turn = ease((lt - 1.6) / 0.6)
@@ -113,9 +113,9 @@ RunService.RenderStepped:Connect(function()
 		setAnim(LA, "idle")
 		drop(1, t, -10, 1, 2); drop(2, t, -10, 5.2, 2); drop(3, t, S[3] + 0.2, 9.4, 2)
 		local rise = ease((lt - 0.9) / 0.7)
-		place(kevin, 6, lerp(-6, 0.6, rise), 19.5, math.pi * 0.05)
+		place(kevin, 6, lerp(-6, 3.4, rise), 19.5, math.pi * 0.05)
 		setAnim(KA, lt > 3.4 and "point" or "idle")
-		cam.CFrame = shot(V(-4, 6.5, -14), V(-4, 4, 2), V(2, 8, -6), V(6, 6, 19.5), (lt - 0.8) / 2.6)
+		cam.CFrame = shot(V(-6, 6.5, -14), V(-6, 4, 2), V(4, 9, -4), V(6, 8.5, 19.5), (lt - 0.8) / 2.6)
 	elseif t < S[5] then -- S3 : la course aux étages
 		local lt = t - S[4]
 		local nl = 1 + math.floor(math.min(lt, 7.1) * 1.1)
@@ -128,7 +128,7 @@ RunService.RenderStepped:Connect(function()
 		cam.CFrame = shot(V(1, 10, -32), V(1, 10, 8), V(1, h * 0.6 + 8, -40 - h * 0.9), V(1, h * 0.55, 8), lt / (S[5] - S[4]))
 	elseif t < S[6] then -- S4 : nuages et Lune
 		local lt = t - S[5]
-		Lighting.ClockTime = 17.75
+		Lighting.ClockTime = 17.6
 		Lighting.OutdoorAmbient = Color3.fromRGB(170, 130, 150)
 		setVis(towers, "L", 22); setVis(towers, "K", 34)
 		place(lucas, -12, 88, 8, 0); place(kevin, 13, 136, 10, 0)
