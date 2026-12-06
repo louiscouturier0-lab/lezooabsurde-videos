@@ -95,6 +95,8 @@ local function makeChar(name, torso, legs, skin)
 	local m = Players:CreateHumanoidModelFromDescription(d, Enum.HumanoidRigType.R15)
 	m.Name = name
 	m.HumanoidRootPart.Anchored = true
+	m.Humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	m.Humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
 	for _, p in ipairs(m:GetDescendants()) do if p:IsA("BasePart") then p.CanCollide = false end end
 	local an = m:FindFirstChild("Animate"); if an then an:Destroy() end
 	m.Parent = F

@@ -86,6 +86,7 @@ RunService.RenderStepped:Connect(function()
 	moon.CFrame = C(13, -200, 10)
 	for _, c in ipairs(clouds:GetChildren()) do c.Position = V(c.Position.X, -200, c.Position.Z) end
 	Lighting.ClockTime = 14
+	Lighting.OutdoorAmbient = Color3.fromRGB(128, 128, 128)
 	showTown(false)
 
 	if t < S[2] then -- S0 : Lucas arrive avec un bloc
@@ -127,7 +128,8 @@ RunService.RenderStepped:Connect(function()
 		cam.CFrame = shot(V(1, 10, -32), V(1, 10, 8), V(1, h * 0.6 + 8, -40 - h * 0.9), V(1, h * 0.55, 8), lt / (S[5] - S[4]))
 	elseif t < S[6] then -- S4 : nuages et Lune
 		local lt = t - S[5]
-		Lighting.ClockTime = 18.4
+		Lighting.ClockTime = 17.75
+		Lighting.OutdoorAmbient = Color3.fromRGB(170, 130, 150)
 		setVis(towers, "L", 22); setVis(towers, "K", 34)
 		place(lucas, -12, 88, 8, 0); place(kevin, 13, 136, 10, 0)
 		moon.CFrame = C(13, 136 + 22, 10)
