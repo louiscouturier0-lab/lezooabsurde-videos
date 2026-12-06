@@ -14,8 +14,10 @@ cover.BackgroundColor3 = Color3.new(0, 0, 0); cover.Parent = gui
 while not W:GetAttribute("EpisodeReady") do task.wait(0.1) end
 local F = W:WaitForChild("Episode")
 local lucas, kevin = F:WaitForChild("Lucas"), F:WaitForChild("Kevin")
-local blocks, towers, clouds, town = F.Blocks, F.Towers, F.Clouds, F.Town
-local moon = F.Moon
+local blocks, towers, clouds, town = F:WaitForChild("Blocks"), F:WaitForChild("Towers"), F:WaitForChild("Clouds"), F:WaitForChild("Town")
+local moon = F:WaitForChild("Moon")
+blocks:WaitForChild("B3"); towers:WaitForChild("K36"); clouds:WaitForChild("C7"); lucas:WaitForChild("Sash"); lucas:WaitForChild("Letter")
+task.wait(1)
 local cam = W.CurrentCamera
 cam.CameraType = Enum.CameraType.Scriptable
 cam.FieldOfView = 70
@@ -56,7 +58,7 @@ local function shot(p0, l0, p1, l1, x)
 	local e = ease(x)
 	return CFrame.lookAt(p0:Lerp(p1, e), l0:Lerp(l1, e))
 end
-local B = {blocks.B1, blocks.B2, blocks.B3}
+local B = {blocks:WaitForChild("B1"), blocks:WaitForChild("B2"), blocks:WaitForChild("B3")}
 local function drop(i, t, t0, x, z)
 	if t < t0 then B[i].CFrame = C(0, -50, 0); return end
 	local p = clamp((t - t0) / 0.35, 0, 1)
