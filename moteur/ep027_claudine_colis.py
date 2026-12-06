@@ -11,7 +11,7 @@ FLOOR_Y = 1180
 
 
 def room(ctx, t, curtains=1.0):
-    ctx.rectangle(0, 0, W, FLOOR_Y); fill(ctx, '#f3e6cf'); ctx.fill()
+    ctx.rectangle(0, -SCENE_DY, W, FLOOR_Y + SCENE_DY); fill(ctx, '#f3e6cf'); ctx.fill()
     for k in range(0, W, 90):
         ctx.rectangle(k, 0, 40, FLOOR_Y); fill(ctx, '#ecdcc0'); ctx.fill()
     floor(ctx, FLOOR_Y, '#c99a6b', '#a77d52')

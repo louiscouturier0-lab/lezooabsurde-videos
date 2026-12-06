@@ -25,7 +25,7 @@ def suitcase(ctx, x, y, s=1.0):
 
 
 def kitchen(ctx, t, night=False):
-    ctx.rectangle(0, 0, W, FLOOR_Y); fill(ctx, '#e6f0e0'); ctx.fill()
+    ctx.rectangle(0, -SCENE_DY, W, FLOOR_Y + SCENE_DY); fill(ctx, '#e6f0e0'); ctx.fill()
     for yy in range(700, FLOOR_Y, 70):
         for xx in range(0, W, 70):
             ctx.rectangle(xx + 2, yy + 2, 66, 66); fill(ctx, '#d4e3cc'); ctx.fill()
@@ -37,7 +37,7 @@ def kitchen(ctx, t, night=False):
 
 
 def restaurant(ctx, t):
-    ctx.rectangle(0, 0, W, FLOOR_Y); fill(ctx, '#7a2f3a'); ctx.fill()
+    ctx.rectangle(0, -SCENE_DY, W, FLOOR_Y + SCENE_DY); fill(ctx, '#7a2f3a'); ctx.fill()
     for k in range(0, W, 120):
         ctx.rectangle(k, 0, 60, FLOOR_Y); fill(ctx, '#6c2833'); ctx.fill()
     floor(ctx, FLOOR_Y, '#5b3a26', '#3f2818')
