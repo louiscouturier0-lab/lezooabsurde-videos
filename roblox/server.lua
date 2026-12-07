@@ -247,8 +247,8 @@ local man = makeChar("Man", RGB(120, 120, 130), RGB(60, 60, 70), RGB(235, 195, 1
 sleeves(man, RGB(120, 120, 130))
 attach(man, "Head", V(1.3, 0.35, 1.3), C(0, 0.72, 0), RGB(30, 30, 35), nil, nil, "HatBrim")
 attach(man, "Head", V(0.95, 0.7, 0.95), C(0, 1.1, 0), RGB(30, 30, 35), nil, nil, "Hat")
-attach(man, "Head", V(1.25, 1.6, 0.35), C(0, -0.85, -0.5), RGB(235, 235, 240), nil, nil, "Beard")
-attach(man, "Head", V(0.9, 0.18, 0.15), C(0, -0.12, -0.62), RGB(235, 235, 240), nil, nil, "Moustache")
+attach(man, "Head", V(1.05, 1.3, 0.3), C(0, -1.05, -0.5), RGB(235, 235, 240), nil, nil, "Beard")
+attach(man, "Head", V(0.9, 0.18, 0.15), C(0, -0.3, -0.62), RGB(235, 235, 240), nil, nil, "Moustache")
 attach(man, "UpperTorso", V(0.3, 1.3, 0.05), C(0, -0.1, -0.53), RGB(170, 30, 40), nil, nil, "Tie")
 -- les invités de l'anniversaire
 local guests = {}

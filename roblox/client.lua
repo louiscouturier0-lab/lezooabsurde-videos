@@ -141,7 +141,7 @@ RunService.RenderStepped:Connect(function()
 		cc.Saturation = -0.85; cc.TintColor = Color3.fromRGB(255, 225, 185); cc.Contrast = 0.1
 		Lighting.ClockTime = 18.2; Lighting.OutdoorAmbient = Color3.fromRGB(160, 130, 110); Lighting.Ambient = Color3.fromRGB(120, 100, 90)
 		if lt > 4.5 then setAnim(GA[2], "point") end
-		cam.CFrame = shot(V(-300, 7.5, -20), V(-300, 5.5, 3), V(-300, 6.2, -12), V(-300, 5.6, 3), lt / DUR[3])
+		cam.CFrame = shot(V(-300, 7, -13), V(-300, 5.8, 3), V(-300, 6.4, -8.5), V(-300, 6, 3), lt / DUR[3])
 	elseif t < S[5] then -- 3 : l'affiche DISPARU
 		local lt = t - S[4]
 		cam.CFrame = shot(V(-39, 7.5, 1), V(-36, 6.2, 12), V(-36.3, 6.3, 7.2), V(-36, 6, 12), lt / DUR[4])
@@ -214,7 +214,7 @@ RunService.RenderStepped:Connect(function()
 		setAnim(DA, "none"); setAnim(MA, "none")
 		clap(t, true)
 		if lt < 3.3 then
-			cam.CFrame = shot(V(0.5, 24, 449), V(-1, 20, 469), V(-1, 23, 452), V(-3, 20.5, 469), lt / 3.3)
+			cam.CFrame = shot(V(5, 22.5, 455), V(5, 21, 467.5), V(5, 22, 458), V(5, 21, 467.5), lt / 3.3)
 		else
 			cam.CFrame = shot(V(-4, 21.5, 461), V(-6, 21, 470.8), V(-5, 21.3, 464.5), V(-6, 21.2, 470.8), (lt - 3.3) / 4.3)
 		end
