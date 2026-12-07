@@ -46,19 +46,20 @@ local function setAnim(A, name)
 	if name ~= "none" then A[name]:Play(0.15) end
 	A.current = name
 end
-local KA, DA, MA, NA = loadAnims(kid), loadAnims(dad), loadAnims(mom), loadAnims(man)
+local KA, DA, MA = loadAnims(kid), loadAnims(dad), loadAnims(mom)
+local NA = {current = nil}
+do local an = man:WaitForChild("Humanoid"):FindFirstChildOfClass("Animator"); if an then an:Destroy() end end
 local GA = {}
 for i = 1, 4 do GA[i] = loadAnims(guests[i]) end
 
 -- applaudissements du monsieur (bras pilotés à la main)
 local RS = man:WaitForChild("RightUpperArm"):WaitForChild("RightShoulder")
 local LS = man:WaitForChild("LeftUpperArm"):WaitForChild("LeftShoulder")
-local RS0, LS0 = RS.C0, LS.C0
 local function clap(t, on)
-	if not on then RS.C0 = RS0; LS.C0 = LS0; return end
+	if not on then RS.Transform = CFrame.identity; LS.Transform = CFrame.identity; return end
 	local s = 0.25 + 0.22 * math.sin(t * 2 * math.pi * 3.2)
-	RS.C0 = RS0 * CFrame.Angles(0, s, 0) * CFrame.Angles(math.rad(80), 0, 0)
-	LS.C0 = LS0 * CFrame.Angles(0, -s, 0) * CFrame.Angles(math.rad(80), 0, 0)
+	RS.Transform = CFrame.Angles(0, s, 0) * CFrame.Angles(math.rad(80), 0, 0)
+	LS.Transform = CFrame.Angles(0, -s, 0) * CFrame.Angles(math.rad(80), 0, 0)
 end
 
 local DUR = {8.5, 4.4, 8.0, 5.4, 6.6, 7.9, 5.6, 7.4, 4.2, 7.6, 4.9}
