@@ -1,4 +1,4 @@
--- Le Clos des Abonnés : anime tout côté client (fluide) + caméra + clap magenta de synchro.
+-- Le Clos des Abonnés, épisode Roblox 2 « Les CLAP » : animation + caméra + clap magenta de synchro.
 local RunService = game:GetService("RunService")
 local Lighting = game:GetService("Lighting")
 local StarterGui = game:GetService("StarterGui")
@@ -10,17 +10,23 @@ local gui = Instance.new("ScreenGui"); gui.IgnoreGuiInset = true; gui.ResetOnSpa
 gui.DisplayOrder = 100; gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 local cover = Instance.new("Frame"); cover.Size = UDim2.fromScale(1, 1); cover.BorderSizePixel = 0
 cover.BackgroundColor3 = Color3.new(0, 0, 0); cover.Parent = gui
+local flash = Instance.new("Frame"); flash.Size = UDim2.fromScale(1, 1); flash.BorderSizePixel = 0
+flash.BackgroundColor3 = Color3.fromRGB(255, 235, 190); flash.BackgroundTransparency = 1; flash.Parent = gui
 
 while not W:GetAttribute("EpisodeReady") do task.wait(0.1) end
 local F = W:WaitForChild("Episode")
-local lucas, kevin = F:WaitForChild("Lucas"), F:WaitForChild("Kevin")
-local blocks, towers, clouds, town = F:WaitForChild("Blocks"), F:WaitForChild("Towers"), F:WaitForChild("Clouds"), F:WaitForChild("Town")
-local moon = F:WaitForChild("Moon")
-blocks:WaitForChild("B3"); towers:WaitForChild("K36"); clouds:WaitForChild("C7"); lucas:WaitForChild("Sash"); lucas:WaitForChild("Letter")
+local kid, dad, mom, man = F:WaitForChild("Kid"), F:WaitForChild("Dad"), F:WaitForChild("Mom"), F:WaitForChild("Man")
+local guests = {}
+for i = 1, 4 do guests[i] = F:WaitForChild("Guest" .. i) end
+kid:WaitForChild("Torch"); kid:WaitForChild("TorchTip"); man:WaitForChild("Tie")
+local home = F:WaitForChild("Home")
+local door, tag, knob = home:WaitForChild("ParentsDoor"), home:WaitForChild("DoorTag"), home:WaitForChild("Knob")
+local glow = home:WaitForChild("UnderGlow")
 task.wait(1)
 local cam = W.CurrentCamera
 cam.CameraType = Enum.CameraType.Scriptable
-cam.FieldOfView = 70
+cam.FieldOfView = 60
+local cc = Instance.new("ColorCorrectionEffect"); cc.Parent = Lighting
 
 local function loadAnims(m)
 	local hum = m:WaitForChild("Humanoid")
@@ -34,43 +40,64 @@ local function loadAnims(m)
 	t.current = nil
 	return t
 end
-local LA, KA = loadAnims(lucas), loadAnims(kevin)
 local function setAnim(A, name)
 	if A.current == name then return end
 	for k, tr in pairs(A) do if typeof(tr) == "Instance" and k ~= name then tr:Stop(0.15) end end
-	A[name]:Play(0.15); A.current = name
+	if name ~= "none" then A[name]:Play(0.15) end
+	A.current = name
+end
+local KA, DA, MA, NA = loadAnims(kid), loadAnims(dad), loadAnims(mom), loadAnims(man)
+local GA = {}
+for i = 1, 4 do GA[i] = loadAnims(guests[i]) end
+
+-- applaudissements du monsieur (bras pilotés à la main)
+local RS = man:WaitForChild("RightUpperArm"):WaitForChild("RightShoulder")
+local LS = man:WaitForChild("LeftUpperArm"):WaitForChild("LeftShoulder")
+local RS0, LS0 = RS.C0, LS.C0
+local function clap(t, on)
+	if not on then RS.C0 = RS0; LS.C0 = LS0; return end
+	local s = 0.25 + 0.22 * math.sin(t * 2 * math.pi * 3.2)
+	RS.C0 = RS0 * CFrame.Angles(0, s, 0) * CFrame.Angles(math.rad(80), 0, 0)
+	LS.C0 = LS0 * CFrame.Angles(0, -s, 0) * CFrame.Angles(math.rad(80), 0, 0)
 end
 
-local S = {0, 6.791, 11.179, 18.31, 25.911, 31.997, 42.635}
-local TOTAL = S[7]
+local DUR = {8.5, 4.4, 8.0, 5.4, 6.6, 7.9, 5.6, 7.4, 4.2, 7.6, 4.9}
+local S = {0}
+for i, d in ipairs(DUR) do S[i + 1] = S[i] + d end
+local TOTAL = S[#S]
 local function clamp(x, a, b) return math.max(a, math.min(b, x)) end
 local function ease(x) x = clamp(x, 0, 1); return x * x * (3 - 2 * x) end
 local function lerp(a, b, x) return a + (b - a) * x end
-local V, C = Vector3.new, CFrame.new
-local function place(m, x, y, z, yaw) m:PivotTo(C(x, y + 3, z) * CFrame.Angles(0, yaw, 0)) end
-local function setVis(folder, prefix, n)
-	for _, p in ipairs(folder:GetChildren()) do
-		local i = tonumber(p.Name:sub(#prefix + 1))
-		if p.Name:sub(1, #prefix) == prefix and i then p.Transparency = (i <= n) and 0 or 1 end
-	end
-end
+local V, C, A = Vector3.new, CFrame.new, CFrame.Angles
+local HIDE = C(0, -100, 0)
+local function place(m, x, y, z, yaw) m:PivotTo(C(x, y + 3, z) * A(0, yaw, 0)) end
 local function shot(p0, l0, p1, l1, x)
 	local e = ease(x)
 	return CFrame.lookAt(p0:Lerp(p1, e), l0:Lerp(l1, e))
 end
-local B = {blocks:WaitForChild("B1"), blocks:WaitForChild("B2"), blocks:WaitForChild("B3")}
-local function drop(i, t, t0, x, z)
-	if t < t0 then B[i].CFrame = C(0, -50, 0); return end
-	local p = clamp((t - t0) / 0.35, 0, 1)
-	local y = 2 + 14 * (1 - p) ^ 2
-	if p >= 1 then local q = clamp((t - t0 - 0.35) / 0.25, 0, 1); y = 2 + 0.8 * math.sin(q * math.pi) * (1 - q) end
-	B[i].CFrame = C(x, y, z)
+local function headOf(m) return m.Head.Position end
+local function yawTo(dx, dz) return math.atan2(-dx, -dz) end
+-- héroïne allongée (tête vers +Z), k = 0 allongée, 1 assise
+local function kidBed(k)
+	local a = math.rad(90) * (1 - k)
+	kid:PivotTo(C(300, lerp(3.6, 4.6, k), lerp(5.6, 5.0, k)) * A(a, 0, 0))
 end
-local townShown = false
-local function showTown(v)
-	if townShown == v then return end
-	townShown = v
-	for _, d in ipairs(town:GetDescendants()) do if d:IsA("BasePart") then d.Transparency = v and 0 or 1 end end
+local DZ = 450
+local function setDoor(ang)
+	local hinge = C(-2, 20, DZ) * A(0, -ang, 0)
+	door.CFrame = hinge * C(2, 0, 0)
+	tag.CFrame = hinge * C(2, 2, -0.2)
+	knob.CFrame = hinge * C(3.5, -0.4, -0.25)
+end
+local function torchOn(on)
+	kid.Torch.SpotLight.Brightness = on and 5 or 0
+	kid.Torch.Transparency = on and 0 or 1
+	kid.TorchTip.Transparency = on and 0 or 1
+end
+local function night()
+	Lighting.ClockTime = 0; Lighting.Brightness = 2
+	Lighting.OutdoorAmbient = Color3.fromRGB(70, 78, 115); Lighting.Ambient = Color3.fromRGB(45, 45, 70)
+	cc.Saturation = 0; cc.Contrast = 0; cc.TintColor = Color3.new(1, 1, 1); cc.Brightness = 0
 end
 
 local T0 = os.clock() + 4.0
@@ -81,70 +108,122 @@ RunService.RenderStepped:Connect(function()
 	elseif t > TOTAL then cover.Visible = true; cover.BackgroundColor3 = Color3.new(0, 0, 0); return
 	else cover.Visible = false end
 	t = clamp(t, 0, TOTAL)
-	local lucasSash, lucasLetter = lucas.Sash, lucas.Letter
-	lucasSash.Transparency = 1; lucasLetter.Transparency = 1
-	moon.CFrame = C(13, -200, 10)
-	for _, c in ipairs(clouds:GetChildren()) do c.Position = V(c.Position.X, -200, c.Position.Z) end
-	Lighting.ClockTime = 14
-	Lighting.OutdoorAmbient = Color3.fromRGB(128, 128, 128)
-	showTown(false)
+	night()
+	flash.BackgroundTransparency = 1
+	torchOn(false)
+	clap(t, false)
+	setDoor(0)
+	glow.Transparency = 0
+	-- par défaut : tout le monde à sa place
+	kidBed(0); setAnim(KA, "idle")
+	place(dad, 3.2, 16.6, DZ + 17.5, 0); place(mom, 6.8, 16.6, DZ + 17.5, 0)
+	setAnim(DA, "idle"); setAnim(MA, "idle")
+	place(man, -6, 16.2, DZ + 20.8, 0); setAnim(NA, "none")
+	for i = 1, 4 do place(guests[i], -300 - 7.5 + i * 3, 0, 3.4, 0); setAnim(GA[i], "idle") end
 
-	if t < S[2] then -- S0 : Lucas arrive avec un bloc
+	if t < S[2] then -- 0 : la ville où l'on n'applaudit pas, puis Léa au lit
 		local lt = t - S[1]
-		local x = lerp(-30, -6, ease(lt / 3.6))
-		local walking = lt < 3.6
-		place(lucas, x, 0, 0, walking and -math.pi / 2 or -0.5)
-		setAnim(LA, walking and "walk" or "idle")
-		B[1].CFrame = lucas.HumanoidRootPart.CFrame * C(0, 0.2, -2.6)
-		B[2].CFrame = C(0, -50, 0); B[3].CFrame = C(0, -50, 0)
-		place(kevin, 6, -20, 20, 0)
-		setVis(towers, "L", 0); setVis(towers, "K", 0)
-		cam.CFrame = shot(V(x, 6.5, -20), V(x, 4, 0), V(-6, 6.5, -18), V(-6, 4, 0), lt / (S[2] - S[1]))
-	elseif t < S[3] then -- S1 : premier et deuxième bloc
-		local lt = t - S[2]
-		place(lucas, -6, 0, 0, -0.6)
-		setAnim(LA, lt > 2.4 and "cheer" or "idle")
-		drop(1, t, S[2] + 0.3, 1, 2); drop(2, t, S[2] + 1.6, 5.2, 2); B[3].CFrame = C(0, -50, 0)
-		cam.CFrame = shot(V(-2.5, 7, -20), V(-2.5, 3.2, 1), V(-2.5, 6.5, -17), V(-2.5, 3.2, 1), lt / (S[3] - S[2]))
-	elseif t < S[4] then -- S2 : Kévin derrière la haie
-		local lt = t - S[3]
-		local turn = ease((lt - 1.6) / 0.6)
-		place(lucas, -6, 0, 0, lerp(-0.6, math.pi - 0.3, turn))
-		setAnim(LA, "idle")
-		drop(1, t, -10, 1, 2); drop(2, t, -10, 5.2, 2); drop(3, t, S[3] + 0.2, 9.4, 2)
-		local rise = ease((lt - 0.9) / 0.7)
-		place(kevin, 6, lerp(-6, 3.4, rise), 19.5, math.pi * 0.05)
-		setAnim(KA, lt > 3.4 and "point" or "idle")
-		cam.CFrame = shot(V(-6, 6.5, -14), V(-6, 4, 2), V(4, 9, -4), V(6, 8.5, 19.5), (lt - 0.8) / 2.6)
-	elseif t < S[5] then -- S3 : la course aux étages
-		local lt = t - S[4]
-		local nl = 1 + math.floor(math.min(lt, 7.1) * 1.1)
-		local nk = 1 + math.floor(math.min(lt, 7.1) * 2.2)
-		setVis(towers, "L", nl); setVis(towers, "K", nk)
-		for i = 1, 3 do B[i].CFrame = C(0, -50, 0) end
-		place(lucas, -12, nl * 4, 8, -0.3); setAnim(LA, "cheer")
-		place(kevin, 13, nk * 4, 10, 0.3); setAnim(KA, "laugh")
-		local h = math.max(nl, nk) * 4
-		cam.CFrame = shot(V(1, 10, -32), V(1, 10, 8), V(1, h * 0.6 + 8, -40 - h * 0.9), V(1, h * 0.55, 8), lt / (S[5] - S[4]))
-	elseif t < S[6] then -- S4 : nuages et Lune
-		local lt = t - S[5]
-		Lighting.ClockTime = 17.6
-		Lighting.OutdoorAmbient = Color3.fromRGB(170, 130, 150)
-		setVis(towers, "L", 22); setVis(towers, "K", 34)
-		place(lucas, -12, 88, 8, 0); place(kevin, 13, 136, 10, 0)
-		moon.CFrame = C(13, 136 + 22, 10)
-		for i, c in ipairs(clouds:GetChildren()) do
-			c.Position = V(-12 + (i - 4) * 6 + math.sin(t + i) * 1.5, 84 + (i % 3) * 3, c.Position.Z)
+		if lt < 4.3 then
+			cam.CFrame = shot(V(-30, 26, -34), V(-10, 6, 16), V(-14, 11, -14), V(-12, 7, 14), lt / 4.3)
+		else
+			local h = headOf(kid)
+			cam.CFrame = shot(h + V(0, 7, -2.5), h, h + V(0, 4.2, -1.6), h, (lt - 4.3) / 4.2)
 		end
-		cam.CFrame = shot(V(0, 5, -70), V(1, 70, 9), V(0, 5, -64), V(1, 100, 9), lt / (S[6] - S[5]))
-	else -- S5 : la ville, Lucas maire
+	elseif t < S[3] then -- 1 : CLAP ! elle se redresse
+		local lt = t - S[2]
+		kidBed(ease((lt - 0.2) / 0.5))
+		local h = headOf(kid)
+		local shake = lt > 0.3 and lt < 3.5 and math.sin(lt * 40) * 0.04 or 0
+		cam.CFrame = shot(h + V(0.4, 0.3, -6), h, h + V(0.3, 0.2, -4), h, lt / DUR[2]) * C(shake, 0, 0)
+	elseif t < S[4] then -- 2 : souvenir, personne n'applaudit à l'anniversaire
+		local lt = t - S[3]
+		cc.Saturation = -0.85; cc.TintColor = Color3.fromRGB(255, 225, 185); cc.Contrast = 0.1
+		Lighting.ClockTime = 18.2; Lighting.OutdoorAmbient = Color3.fromRGB(160, 130, 110); Lighting.Ambient = Color3.fromRGB(120, 100, 90)
+		if lt > 4.5 then setAnim(GA[2], "point") end
+		cam.CFrame = shot(V(-300, 7.5, -20), V(-300, 5.5, 3), V(-300, 6.2, -12), V(-300, 5.6, 3), lt / DUR[3])
+	elseif t < S[5] then -- 3 : l'affiche DISPARU
+		local lt = t - S[4]
+		cam.CFrame = shot(V(-39, 7.5, 1), V(-36, 6.2, 12), V(-36.3, 6.3, 7.2), V(-36, 6, 12), lt / DUR[4])
+	elseif t < S[6] then -- 4 : minuit, la lampe torche, elle fouille les rues
+		local lt = t - S[5]
+		torchOn(true)
+		local x = lerp(-66, -40, clamp(lt / 5.2, 0, 1))
+		local look = lt > 5.2 and math.sin((lt - 5.2) * 3) * 0.9 or 0
+		place(kid, x, 0.5, 7.5, -math.pi / 2 + look)
+		setAnim(KA, lt < 5.2 and "walk" or "idle")
+		cam.CFrame = shot(V(x + 9, 5.5, 1), V(x, 3.5, 8), V(x + 6, 4.5, -1), V(x, 3.5, 8.5), lt / DUR[5])
+	elseif t < S[7] then -- 5 : elle entend, suit le bruit jusqu'à chez elle
 		local lt = t - S[6]
-		showTown(true)
-		setVis(towers, "L", 24); setVis(towers, "K", 36)
-		for i = 1, 3 do B[i].CFrame = C(0, -50, 0) end
-		place(lucas, -3, 0, -8, 0.25); setAnim(LA, "idle")
-		place(kevin, 3.5, 0, -6.5, -0.45); setAnim(KA, lt > 3 and "point" or "idle")
-		lucasSash.Transparency = 0; lucasLetter.Transparency = 0
-		cam.CFrame = shot(V(-0.5, 6.5, -25), V(-0.5, 4.8, -6), V(-1, 5.8, -19), V(-1, 4.6, -6), lt / (S[7] - S[6]))
+		torchOn(true)
+		if lt < 3.2 then
+			place(kid, -12, 0.5, 7.5, lerp(-math.pi / 2, 0, ease(lt / 0.5)))
+			setAnim(KA, "idle")
+			local h = headOf(kid)
+			cam.CFrame = shot(h + V(0.5, 0.2, -5.5), h, h + V(0.3, 0.1, -3.8), h, lt / 3.2)
+		else
+			local p = clamp((lt - 3.2) / 4.2, 0, 1)
+			local x, z = lerp(-12, 0, p), lerp(7.5, 20.5, p)
+			place(kid, x, z > 13 and 0 or 0.5, z, yawTo(12, 13))
+			setAnim(KA, p < 1 and "walk" or "idle")
+			cam.CFrame = shot(V(x - 5, 7, z - 13), V(0, 4, 22), V(x - 3, 6, z - 9), V(0, 4, 22), (lt - 3.2) / 4.7)
+		end
+	elseif t < S[8] then -- 6 : elle monte l'escalier
+		local lt = t - S[7]
+		torchOn(true)
+		local p = clamp(lt / 5.2, 0, 1)
+		local z = lerp(397.5, 421, p)
+		place(kid, 0, clamp(math.ceil((z - 400) / 2.5) * 2, 0.3, 16), z, math.pi)
+		setAnim(KA, p < 1 and "walk" or "idle")
+		local h = headOf(kid)
+		cam.CFrame = CFrame.lookAt(V(-2.5, 26, 430), h)
+	elseif t < S[9] then -- 7 : le couloir, la porte de papa et maman, elle frappe
+		local lt = t - S[8]
+		torchOn(true)
+		if lt < 3.6 then
+			local p = clamp(lt / 3.4, 0, 1)
+			local z = lerp(422, 446.6, p)
+			place(kid, 0, 16, z, math.pi)
+			setAnim(KA, p < 1 and "walk" or "idle")
+			cam.CFrame = CFrame.lookAt(V(1.5, 20.5, 448.6), headOf(kid) + V(0, -0.5, 0))
+		else
+			place(kid, 0, 16, 446.6, math.pi)
+			setAnim(KA, lt > 4.6 and lt < 5.6 and "point" or "idle")
+			cam.CFrame = shot(V(-4.5, 19.8, 441), V(0, 19.5, 449), V(-4, 19.6, 442.5), V(0, 19.5, 449), (lt - 3.6) / 3.8)
+		end
+	elseif t < S[10] then -- 8 : pas de lave-vaisselle... elle ouvre
+		local lt = t - S[9]
+		torchOn(true)
+		place(kid, 0, 16, 446.6, math.pi)
+		if lt < 2.3 then
+			local h = headOf(kid)
+			setAnim(KA, "idle")
+			cam.CFrame = shot(h + V(1.2, 0.3, 3.2), h, h + V(0.8, 0.2, 2.6), h, lt / 2.3)
+		else
+			setAnim(KA, "point")
+			local o = ease((lt - 2.6) / 0.8)
+			setDoor(math.rad(100) * o)
+			glow.Transparency = o
+			flash.BackgroundTransparency = 1 - 0.6 * math.max(0, 1 - math.abs(lt - 3.3) / 0.5)
+			cam.CFrame = CFrame.lookAt(V(-1.2, 21.2, 439), V(0, 20, 452))
+		end
+	elseif t < S[11] then -- 9 : dans l'armoire, le monsieur disparu applaudit
+		local lt = t - S[10]
+		setDoor(math.rad(100)); glow.Transparency = 1
+		place(kid, 0, 16, 448.5, math.pi)
+		setAnim(DA, "none"); setAnim(MA, "none")
+		clap(t, true)
+		if lt < 3.3 then
+			cam.CFrame = shot(V(0.5, 24, 449), V(-1, 20, 469), V(-1, 23, 452), V(-3, 20.5, 469), lt / 3.3)
+		else
+			cam.CFrame = shot(V(-4, 21.5, 461), V(-6, 21, 470.8), V(-5, 21.3, 464.5), V(-6, 21.2, 470.8), (lt - 3.3) / 4.3)
+		end
+	else -- 10 : il paie son loyer en bravos
+		local lt = t - S[11]
+		setDoor(math.rad(100)); glow.Transparency = 1
+		place(kid, 0, 16, 448.5, math.pi)
+		setAnim(DA, "none"); setAnim(MA, "none")
+		clap(t, true)
+		local h = headOf(man)
+		cam.CFrame = shot(h + V(1.8, 0.0, -6.5), h + V(0.8, -0.4, 0), h + V(1.4, -0.1, -5.2), h + V(0.8, -0.5, 0), lt / DUR[11])
 	end
 end)
