@@ -56,7 +56,7 @@ def detect_vp(path, sw, sh):
         if m.sum() > w * h * 0.15:
             ys, xs = np.where(m)
             VP_Y0, VP_Y1 = ys.min() / h, (ys.max() + 1) / h
-            VP_CX = (xs.min() + xs.max() + 1) / 2 / w
+            VP_CX = float(os.environ.get('VP_CX', (xs.min() + xs.max() + 1) / 2 / w))  # VP_CX si un panneau masque le bord droit
             print('viewport :', VP_Y0, VP_Y1, VP_CX)
             break
     p.kill()
@@ -64,19 +64,23 @@ def detect_vp(path, sw, sh):
 def main(cap, out, modname, vdir, music):
     st = importlib.import_module(modname)
     sw, sh, _ = probe(cap)
-    detect_vp(cap, sw, sh)
-    t0 = find_clap(cap, sw, sh)
-    print('fin du clap :', t0)
-    y0, y1 = int(sh * VP_Y0) + 4, int(sh * VP_Y1) - 4
-    ch = (y1 - y0) // 2 * 2
-    cw = int(ch * 9 / 16) // 2 * 2
-    cx = int(sw * VP_CX) - cw // 2
+    if cap.endswith('.clean.mp4'):  # vidéo déjà synchronisée et recadrée (clean_roblox.py)
+        t0, vf = -0.02, f'scale={W}:{H},fps={FPS}'
+    else:
+        detect_vp(cap, sw, sh)
+        t0 = find_clap(cap, sw, sh)
+        print('fin du clap :', t0)
+        y0, y1 = int(sh * VP_Y0) + 4, int(sh * VP_Y1) - 4
+        ch = (y1 - y0) // 2 * 2
+        cw = int(ch * 9 / 16) // 2 * 2
+        cx = int(sw * VP_CX) - cw // 2
+        vf = f'crop={cw}:{ch}:{cx}:{y0},scale={W}:{H}:flags=lanczos,fps={FPS}'
     total = sum(st.SCENE_DUR)
     chunks, starts, g = [], [], 0.0
     for d, line, vd in zip(st.SCENE_DUR, st.LINES, st.VDUR):
         starts.append(g + 0.25); chunks += make_chunks(line, g + 0.25, vd); g += d
-    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{t0 + 0.02:.3f}', '-i', cap, '-t', f'{total:.3f}',
-                            '-vf', f'crop={cw}:{ch}:{cx}:{y0},scale={W}:{H}:flags=lanczos,fps={FPS}',
+    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{max(0, t0 + 0.02):.3f}', '-i', cap, '-t', f'{total:.3f}',
+                            '-vf', vf,
                             '-f', 'rawvideo', '-pix_fmt', 'bgra', '-'], stdout=subprocess.PIPE)
     silent = out[:-4] + '.silent.mp4'
     enc = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}', '-r', str(FPS),
