@@ -41,9 +41,30 @@ def find_clap(path, sw, sh):
     p.kill()
     return end
 
+def detect_vp(path, sw, sh):
+    """Repère le viewport Studio grâce à l'écran magenta du clap (bbox des pixels magenta)."""
+    global VP_Y0, VP_Y1, VP_CX
+    w, h = sw // 4, sh // 4
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', path, '-vf', f'fps=5,scale={w}:{h}', '-f', 'rawvideo',
+                          '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    while True:
+        b = p.stdout.read(w * h * 3)
+        if len(b) < w * h * 3:
+            break
+        a = np.frombuffer(b, np.uint8).reshape(h, w, 3).astype(int)
+        m = (a[:, :, 0] > 200) & (a[:, :, 1] < 80) & (a[:, :, 2] > 200)
+        if m.sum() > w * h * 0.15:
+            ys, xs = np.where(m)
+            VP_Y0, VP_Y1 = ys.min() / h, (ys.max() + 1) / h
+            VP_CX = (xs.min() + xs.max() + 1) / 2 / w
+            print('viewport :', VP_Y0, VP_Y1, VP_CX)
+            break
+    p.kill()
+
 def main(cap, out, modname, vdir, music):
     st = importlib.import_module(modname)
     sw, sh, _ = probe(cap)
+    detect_vp(cap, sw, sh)
     t0 = find_clap(cap, sw, sh)
     print('fin du clap :', t0)
     y0, y1 = int(sh * VP_Y0) + 4, int(sh * VP_Y1) - 4

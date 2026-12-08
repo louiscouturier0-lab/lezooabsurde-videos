@@ -101,14 +101,15 @@ local function night()
 	cc.Saturation = 0; cc.Contrast = 0; cc.TintColor = Color3.new(1, 1, 1); cc.Brightness = 0
 end
 
+local START = W:GetAttribute("StartAt") or 0
 local T0 = os.clock() + 4.0
 RunService.RenderStepped:Connect(function()
 	local t = os.clock() - T0
 	if t < -1.5 then cover.Visible = true; cover.BackgroundColor3 = Color3.new(0, 0, 0)
 	elseif t < 0 then cover.Visible = true; cover.BackgroundColor3 = Color3.fromRGB(255, 0, 255)
-	elseif t > TOTAL then cover.Visible = true; cover.BackgroundColor3 = Color3.new(0, 0, 0); return
+	elseif t + START > TOTAL then cover.Visible = true; cover.BackgroundColor3 = Color3.new(0, 0, 0); return
 	else cover.Visible = false end
-	t = clamp(t, 0, TOTAL)
+	t = clamp(t + START, 0, TOTAL)
 	night()
 	flash.BackgroundTransparency = 1
 	torchOn(false)
