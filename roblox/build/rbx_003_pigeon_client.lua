@@ -323,7 +323,7 @@ SCENES = {
 		if lt < 3.1 then
 			cam.CFrame = shot(h + V(0.4, 2.6, 3.4), h + V(0, 0.9, 0), h + V(0.3, 2.0, 2.6), h + V(0, 0.9, 0), lt / 3.1)
 		else
-			cam.CFrame = shot(V(-304, 7, 2), V(-300, 5.6, 0.2), V(-303.5, 6.6, 1), V(-300, 5.6, 0.2), (lt - 3.1) / 2.5)
+			cam.CFrame = shot(V(-300.6, 7.2, -0.2), V(-300, 6.7, 3), V(-300.4, 7, 0.6), V(-300, 6.7, 3), (lt - 3.1) / 2.5)
 		end
 	end,
 	function(lt, t) -- premier adjoint, interdit de se coiffer
