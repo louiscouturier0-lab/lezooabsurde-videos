@@ -148,8 +148,6 @@ local function snow(on, rate)
 	snowSky.Snow.Enabled = on; snowSky.Snow.Rate = rate or 500
 	for _, c in ipairs(covers) do c.Transparency = on and 0 or 1 end
 end
-local coverK = 1
-local function cover(k) if k ~= coverK then for _, c in ipairs(covers) do c.Transparency = 1 - k end; coverK = k end end
 -- cheminées des maisons de la rue (même calcul que street())
 local CH = {}
 for x = -88, 80, 24 do table.insert(CH, V(x + 4.8, 20.5, 24.8)); table.insert(CH, V(x + 12 - 4.8, 20.5, -24.8)) end
