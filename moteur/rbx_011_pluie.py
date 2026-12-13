@@ -1,0 +1,6 @@
+"""rbx_011_pluie (lot Roblox 1) — généré par rbx_lot1_make.py"""
+LINES = ["Dans ma ville, il ne pleut pas de l'eau. Il pleut des objets perdus.", 'Chaque mardi à midi, tout ce que les gens ont perdu dans le monde entier nous tombe dessus.', 'Des chaussettes, surtout. Des milliers de chaussettes toutes seules. Et aussi des clés, des parapluies, des lunettes.', "Ici, tout le monde sort avec un casque. Et le mardi, l'école est fermée.", "Moi, c'est Chloé. La semaine dernière, j'ai perdu mon doudou, Lapinou. Je pleure depuis jeudi.", 'Alors ce mardi, je me suis mise au milieu de la place, avec un très grand filet.', 'Il est tombé une télécommande. Puis un dentier. Puis une moustache.', 'Et là, quelque chose de très gros est tombé du ciel. Ça faisait : aaaaah !', "C'était mon papa. Il s'était perdu au supermarché jeudi dernier, au rayon fromages.", "Et dans ses bras, il y avait Lapinou. Il l'avait retrouvé sur un nuage.", "Maman a dit qu'on gardait les deux. Mais c'est papa qui passe à la machine à laver."]
+VDUR = [3.971, 5.146, 7.889, 4.441, 6.687, 4.754, 4.833, 5.721, 4.754, 4.284, 4.206]
+SCENE_DUR = [4.571, 5.746, 8.489, 5.041, 7.287, 5.354, 5.433, 6.321, 5.354, 4.884, 4.806]
+HOOK = 'Dans ma ville, il pleut des objets perdus…'
+BUBBLES = [(43.42, 46.82, 'AAAAAH !', 540, 500), (54.1, 57.1, 'Lapinou !', 540, 520)]

@@ -1,0 +1,6 @@
+"""rbx_007_horloge (lot Roblox 1) — généré par rbx_lot1_make.py"""
+LINES = ['Dans ma ville, il est toujours quinze heures douze. Depuis toujours.', "L'horloge de la place est bloquée. Alors le temps s'est arrêté avec elle.", "Personne ne vieillit. C'est toujours l'heure du goûter. Et l'école ne finit jamais, parce qu'il n'est jamais seize heures trente.", "Moi, c'est Zoé. Ça fait très longtemps que je suis en CE2. Et j'en ai marre.", "Alors un jour, enfin, un quinze heures douze, j'ai pris la caisse à outils de papa.", "J'ai grimpé tout en haut de la tour de l'horloge. Il y avait un chewing-gum coincé dans les engrenages.", "Je l'ai enlevé. Et la grande aiguille a fait : tic.", "Puis elle s'est mise à tourner. Très vite. Beaucoup trop vite.", "Toutes les années ont rattrapé leur retard d'un coup.", 'En bas, ma maîtresse avait les cheveux blancs. Mon chien était tout gris. Et mon petit frère avait une grande barbe.', "Il a quarante-six ans maintenant. Il a regardé l'horloge, et il a demandé : c'est l'heure du goûter ?"]
+VDUR = [3.788, 4.362, 6.844, 4.989, 4.911, 5.564, 3.474, 4.049, 3.004, 6.531, 5.486]
+SCENE_DUR = [4.388, 4.962, 7.444, 5.589, 5.511, 6.164, 4.074, 4.649, 3.604, 7.131, 6.086]
+HOOK = 'Dans ma ville, il est toujours 15h12…'
+BUBBLES = [(36.56, 38.06, 'TIC.', 540, 520), (57.02, 59.62, "C'est l'heure du goûter ?", 540, 520)]
