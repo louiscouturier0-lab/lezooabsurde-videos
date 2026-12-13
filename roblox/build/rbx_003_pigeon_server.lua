@@ -156,6 +156,9 @@ local function makeChar(name, o)
 	hum.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
 	for _, p in ipairs(m:GetDescendants()) do if p:IsA("BasePart") then p.CanCollide = false end end
 	local an = m:FindFirstChild("Animate"); if an then an:Destroy() end
+	if not m.Head:FindFirstChildOfClass("Decal") then
+		local fd = Instance.new("Decal"); fd.Name = "face"; fd.Face = Enum.NormalId.Front; fd.Texture = o.face or "rbxasset://textures/face.png"; fd.Parent = m.Head
+	end
 	local sl = o.arms or o.torso
 	if sl then for _, n in ipairs({"LeftUpperArm", "RightUpperArm"}) do m[n].Color = sl end end
 	if o.longSleeves and sl then for _, n in ipairs({"LeftLowerArm", "RightLowerArm"}) do m[n].Color = sl end end

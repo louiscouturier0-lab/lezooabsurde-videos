@@ -252,7 +252,7 @@ SCENES = {
 	end,
 	function(lt, t) -- nouvelle loi : chapeaux interdits
 		local up = ease(lt / 0.6)
-		law.CFrame = C(0, lerp(-6, 8, up), 32)
+		law.CFrame = lt < 2.6 and C(0, lerp(-6, 8, up), 32) or HIDE
 		pig(mayor, 0, MY, MZ, 0, 0.1 * math.sin(t * 6), 0, 0)
 		local n = 8 - math.floor(clamp((lt - 2.6) / 0.45, 0, 8))
 		crowdHats(n)
@@ -327,14 +327,18 @@ SCENES = {
 		end
 	end,
 	function(lt, t) -- premier adjoint, interdit de se coiffer
-		law.CFrame = C(0, 13.2, 35.2)
+		law.CFrame = C(0, 6.5, 35) * CFrame.new(0, 0, 0)
 		place(dad, -2.5, MY, MZ, 0, P.wave(t))
 		hat(0, false)
 		nestOn(true, t)
 		pig(mayor, 2.5, MY, MZ, 0, 0.1 * math.sin(t * 6), math.abs(math.sin(t * 4)) * 0.3, 0.5 * math.abs(math.sin(t * 7)))
 		crowdHats(0)
 		crowdAt(t, 20, function(tt) return P.cheer(tt) end)
-		cam.CFrame = shot(V(0, 9, 8), V(0, 15, MZ), V(0, 15, 26), V(0, 15.5, MZ), lt / 5.5)
+		if lt < 2.5 then
+			cam.CFrame = shot(V(0, 5, 6), V(0, 9, MZ), V(0, 6, 14), V(0, 10, MZ), lt / 2.5)
+		else
+			cam.CFrame = shot(V(0, 16, 26), V(0, 15, MZ), V(0, 15.6, 30), V(0, 15.2, MZ), (lt - 2.5) / 3.5)
+		end
 	end,
 }
 INIT = function()
