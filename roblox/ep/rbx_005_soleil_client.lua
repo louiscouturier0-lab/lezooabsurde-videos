@@ -54,10 +54,10 @@ SCENES = {
 		setDay(k)
 		sunAt(lerp(-10, 34, k))
 		place(gaston, 0, hillY(107) + 0.3, 107, math.pi, P.cheer(t))
-		cam.CFrame = shot(V(0, 9, 20), V(0, 24, 130), V(0, 10, 30), V(0, 26, 130), lt / 2.8)
+		cam.CFrame = shot(V(0, 9, 20), V(0, 28, 140), V(0, 10, 30), V(0, 32, 140), lt / 2.8)
 	end,
 	function(lt, t) -- Gaston enrhumé
-		gaston:PivotTo(C(-300, 4.3, 5) * A(0, math.pi, 0))
+		gaston:PivotTo(C(-300, 4.3, 5))
 		local sneeze = lt > 1.0 and lt < 1.6
 		pose(gaston, {ll = 90, rl = 90, la = sneeze and 60 or 20, ra = sneeze and 60 or 20, le = 90, re = 90, nx = sneeze and 30 or (lt > 3 and -20 or 0)})
 		local h = headOf(gaston)
