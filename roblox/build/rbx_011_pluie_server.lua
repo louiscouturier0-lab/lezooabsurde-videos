@@ -237,10 +237,19 @@ sign(sc, "Closed", V(8, 3, 0.3), C(155, 4, 14.5), RGB(200, 40, 40), "FERMÉE\nLE
 sign(F, "Poster", V(4, 5, 0.2), C(0, -300, 0), RGB(255, 255, 240), "PERDU\n\nLAPINOU\n(très doux)", RGB(40, 40, 40))
 -- buanderie (x = 300)
 local la = room(F, C(300, 0, 0), 24, 16, 12, RGB(210, 230, 240), RGB(220, 220, 225), {name = "Laundry", bright = 1.6, floorMat = M.Marble})
-part(la, "Machine", V(5, 5.5, 4.5), C(300, 3.15, 5), RGB(245, 245, 250))
-cyl(la, "Porthole", 0.4, 3.4, C(300, 3, 2.75) * A(R(90), 0, 0), RGB(150, 160, 170), M.Metal)
-cyl(la, "PortGlass", 0.45, 2.8, C(300, 3, 2.7) * A(R(90), 0, 0), RGB(170, 210, 240), M.Glass).Transparency = 0.55
-part(la, "Panel", V(5, 0.8, 0.3), C(300, 5.4, 2.7), RGB(200, 200, 210))
+local MW = RGB(245, 245, 250)
+part(la, "MBack", V(5, 5.5, 0.4), C(300, 3.15, 7.05), MW)
+part(la, "MLeft", V(0.4, 5.5, 4.5), C(297.7, 3.15, 5), MW)
+part(la, "MRight", V(0.4, 5.5, 4.5), C(302.3, 3.15, 5), MW)
+part(la, "MTop", V(5, 0.4, 4.5), C(300, 5.7, 5), MW)
+part(la, "MBot", V(5, 0.8, 4.5), C(300, 0.8, 5), MW)
+part(la, "MFrontL", V(1, 4.3, 0.3), C(298, 3.4, 2.85), MW)
+part(la, "MFrontR", V(1, 4.3, 0.3), C(302, 3.4, 2.85), MW)
+part(la, "MFrontT", V(5, 0.6, 0.3), C(300, 5.2, 2.85), MW)
+part(la, "MFrontB", V(5, 0.6, 0.3), C(300, 1.5, 2.85), MW)
+cyl(la, "Porthole", 0.2, 3.6, C(300, 3.4, 2.6) * A(R(90), 0, 0), RGB(150, 160, 170), M.Metal)
+cyl(la, "PortGlass", 0.1, 3.0, C(300, 3.4, 2.55) * A(R(90), 0, 0), RGB(170, 210, 240), M.Glass).Transparency = 0.8
+part(la, "Panel", V(5, 0.6, 0.3), C(300, 5.8, 2.7), RGB(200, 200, 210))
 part(la, "Basket", V(3, 2, 2), C(305, 1.4, 3), RGB(200, 170, 120), M.Fabric)
 -- objets qui tombent (précréés, posés par le client)
 local OBJ = {}

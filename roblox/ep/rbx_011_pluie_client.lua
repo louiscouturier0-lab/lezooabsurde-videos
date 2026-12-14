@@ -12,12 +12,13 @@ INIT = function()
 	for i = 1, 60 do OP[i] = {x = rnd:NextNumber(-22, 22), z = rnd:NextNumber(-9, 9), ph = rnd:NextNumber(0, 50), sp = rnd:NextNumber(9, 14), rx = rnd:NextNumber(1, 4), ry = rnd:NextNumber(1, 4)} end
 end
 -- pluie d'objets autour de (cx, cz) ; n = nombre d'objets
-local function rain(t, n, cx, cz)
+local function rain(t, n, cx, cz, k)
+	k = k or 1
 	for i = 1, 60 do
 		if i <= n then
 			local o = OP[i]
 			local y = 45 - ((t * o.sp + o.ph) % 45)
-			objs[i]:PivotTo(C((cx or 0) + o.x, y, (cz or 0) + o.z) * A(t * o.rx, t * o.ry, 0))
+			objs[i]:PivotTo(C((cx or 0) + o.x * k, y, (cz or 0) + o.z * k) * A(t * o.rx, t * o.ry, 0))
 		else objs[i]:PivotTo(HIDE) end
 	end
 end
@@ -42,8 +43,8 @@ local function netIn(m, up) net:PivotTo(m.RightHand.CFrame * C(0, 0, 0) * C(0, 3
 local NETC = C(0.6, 0, 3.2)
 SCENES = {
 	function(lt, t) -- il ne pleut pas de l'eau...
-		rain(t, 60)
-		cam.CFrame = shot(V(0, 3, -6), V(0, 30, 6), V(0, 4, -8), V(0, 22, 8), lt / 4)
+		rain(t + 2, 60, 0, 4, 0.35)
+		cam.CFrame = shot(V(0, 3, -6), V(0, 25, 6), V(0, 4, -8), V(0, 18, 8), lt / 4)
 	end,
 	function(lt, t) -- chaque mardi à midi
 		rain(t, 40)
@@ -80,26 +81,27 @@ SCENES = {
 		if lt < 3.5 then
 			cam.CFrame = closeMove(chloe, 4.6, 3.2, 0.25, 0.2, lt / 3.5)
 		else
+			hide(chloe)
 			poster.CFrame = C(0, 5, 6)
 			cam.CFrame = shot(V(0, 5, -1), V(0, 5, 6), V(0, 5, 1.5), V(0, 5, 6), (lt - 3.5) / 3.2)
 		end
 	end,
 	function(lt, t) -- au milieu de la place avec un très grand filet
 		place(chloe, 0, 0.5, 0, 0, {ra = 170, re = 0, la = 150, le = 0})
-		net:PivotTo(C(0.6, 4.8, -0.6))
+		net:PivotTo(C(1.7, 4.8, -0.6))
 		cam.CFrame = shot(V(0, 5, -16), V(0, 5, 0), V(0, 4, -9), V(0, 5.5, 0), lt / 4.8)
 	end,
 	function(lt, t) -- une télécommande, un dentier, une moustache
 		place(chloe, 0, 0.5, 0, 0, {ra = 170, re = 0, la = 150, le = 0, nx = -25})
-		net:PivotTo(C(0.6, 4.8, -0.6))
-		local top = V(0.6, 8.5, -0.6)
+		net:PivotTo(C(1.7, 4.8, -0.6))
+		local top = V(1.7, 8.5, -0.6)
 		local items = {remote, teeth, stache}
 		for k, it in ipairs(items) do
 			local t0 = (k - 1) * 1.5
 			local y = lt < t0 and 40 or math.max(top.Y, 25 - (lt - t0) * 14)
 			if lt >= t0 then it:PivotTo(C(top.X + (k - 2) * 0.4, y, top.Z) * A(0, lt * 2, 0)) end
 		end
-		cam.CFrame = CFrame.lookAt(V(4, 4, -5), V(0.6, 10, -0.6))
+		cam.CFrame = CFrame.lookAt(V(4.5, 4, -5), V(1.7, 10, -0.6))
 	end,
 	function(lt, t) -- quelque chose de très gros tombe du ciel : aaaah
 		local y = math.max(2, 50 - lt * 12)
@@ -129,8 +131,8 @@ SCENES = {
 			place(maman, 297, 0.4, -1, R(20), talkP(t, P.shrug()))
 			cam.CFrame = closeMove(maman, 4.5, 3.6, 0.3, 0.3, lt / 1.8)
 		else
-			papa:PivotTo(C(300, 3.15, 5) * A(0, 0, (lt - 1.8) * 6)); pose(papa, {la = 170, ra = 170, ll = 20, rl = -20})
-			cam.CFrame = CFrame.lookAt(V(300, 3.6, -4), V(300, 3, 2.7))
+			papa:PivotTo(C(300, 3.3, 5) * A(0, 0, (lt - 1.8) * 6) * C(0, 0.6, 0)); pose(papa, {la = 170, ra = 170, ll = 20, rl = -20})
+			cam.CFrame = CFrame.lookAt(V(300, 3.8, -3.5), V(300, 3.4, 3))
 		end
 	end,
 }
