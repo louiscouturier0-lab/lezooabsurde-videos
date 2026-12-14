@@ -55,7 +55,7 @@ SCENES = {
 		else cam.CFrame = shot(V(4, 6, -46), V(6, 14, -20), V(4, 5, -42), V(6, 16, -20), (lt - 1.6) / 2) end
 	end,
 	function(lt, t) -- moi c'est Emma ; le programme, c'était moi
-		emma:PivotTo(C(300, 1.6 + 1.0, -4)); pose(emma, P.sit())
+		emma:PivotTo(C(300, 1.6 + 1.0, -4) * A(0, math.pi, 0)); pose(emma, P.sit())
 		if lt < 2.4 then
 			cam.CFrame = closeMove(emma, 4.2, 3.2, 0.2, 0.3, lt / 2.4)
 		else
