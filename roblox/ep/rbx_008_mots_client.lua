@@ -30,7 +30,7 @@ local function crowd(t, fn)
 	end
 end
 local function counterOn(m, val)
-	counter.CFrame = m.RightHand.CFrame * C(0, -0.4, -0.9) * A(R(-20), math.pi, 0)
+	counter.CFrame = C(m.RightHand.Position + V(0, 0.7, 0.9)) * A(0, math.pi, 0)
 	text(counter, val .. " €")
 end
 SCENES = {
@@ -82,7 +82,7 @@ SCENES = {
 			place(mamie, 307.8, 0.4, 3.2, yawTo(1.2, 1), talkP(t, P.shrug()))
 			cam.CFrame = CFrame.lookAt(V(306, 5.6, -4), V(308.5, 5, 5))
 		else
-			bill.CFrame = C(300, 6, 6) * A(0, math.pi, 0)
+			bill.CFrame = C(300, 6, 6)
 			cam.CFrame = shot(V(300, 6, -2), V(300, 6, 6), V(300, 6, 1.2), V(300, 6, 6), (lt - 4.3) / 2.4) * shake(lt, 0.03)
 		end
 	end,
@@ -95,7 +95,7 @@ SCENES = {
 			cam.CFrame = shot(V(300, 5, 8), V(300, 4.5, -4), V(300, 5, 7), V(300, 4.5, -2), lt / 3)
 		else
 			local c = counter.Position
-			cam.CFrame = shot(c + V(0.6, 0.6, -3.2), c, c + V(0.3, 0.3, -2.2), c, (lt - 3) / 3)
+			cam.CFrame = shot(c + V(0.8, 0.5, 4.5), c, c + V(0.3, 0.3, 3), c, (lt - 3) / 3)
 		end
 	end,
 	function(lt, t) -- bonjour, cling ; asseyez-vous ; un petit café
@@ -108,7 +108,7 @@ SCENES = {
 			cam.CFrame = closeMove(mamie, 5, 4, 0.35, 0.3, lt / 2)
 		elseif lt < 3.8 then
 			local c = counter.Position
-			cam.CFrame = CFrame.lookAt(c + V(-0.5, 0.4, 2.4), c) * shake(lt, 0.02)
+			cam.CFrame = CFrame.lookAt(c + V(-0.4, 0.3, 3), c) * shake(lt, 0.02)
 		else
 			cam.CFrame = shot(V(305, 6, 7), V(300, 4, 1), V(304, 5.5, 6), V(300, 4, 1.5), (lt - 3.8) / 2.8)
 		end
@@ -119,7 +119,7 @@ SCENES = {
 		cam.CFrame = closeMove(mamie, 5, 3.2, 0, 0.4, lt / 4)
 	end,
 	function(lt, t) -- chanter, c'est gratuit
-		singSign.CFrame = C(0, 6, 14) * A(0, math.pi, 0)
+		singSign.CFrame = C(0, 6, 14)
 		cam.CFrame = shot(V(0, 6, 4), V(0, 6, 14), V(0, 6, 7), V(0, 6, 14), lt / 2.9)
 	end,
 	function(lt, t) -- toute la ville chante : comédie musicale
@@ -136,7 +136,7 @@ SCENES = {
 		end
 	end,
 	function(lt, t) -- le maire rend les chansons payantes ; mamie siffle
-		singSign.CFrame = C(0, 6, 14) * A(0, math.pi, 0)
+		singSign.CFrame = C(0, 6, 14)
 		text(singSign, "CHANSONS :\n2 € LA NOTE")
 		if lt < 2.8 then
 			place(mayor, 0, 0.3, 10, 0, P.point())
