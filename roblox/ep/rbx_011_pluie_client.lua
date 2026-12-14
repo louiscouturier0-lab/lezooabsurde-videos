@@ -48,7 +48,7 @@ SCENES = {
 	function(lt, t) -- chaque mardi à midi
 		rain(t, 40)
 		if lt < 2.5 then
-			meteo.CFrame = C(0, 6, 8)
+			meteo.CFrame = C(0, 6, 5)
 			cam.CFrame = shot(V(0, 6, -4), V(0, 6, 8), V(0, 6, 1), V(0, 6, 8), lt / 2.5)
 		else
 			cam.CFrame = shot(V(-25, 14, -6), V(0, 4, 0), V(-18, 10, -8), V(0, 4, 0), (lt - 2.5) / 2.6)

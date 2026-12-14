@@ -22,7 +22,7 @@ local function ghostAt(x, y, z, yaw, t, shiver)
 end
 SCENES = {
 	function(lt, t) -- la maison n°13, personne n'y entre
-		cam.CFrame = shot(V(0, 7, -52), V(0, 9, -16), V(0, 8, -36), V(0, 10, -16), lt / 5.6)
+		cam.CFrame = shot(V(-4, 7, -52), V(0, 9, -16), V(-2.5, 8, -36), V(0, 10, -16), lt / 5.6)
 	end,
 	function(lt, t) -- chaînes, portes qui grincent, hou hou
 		glow.Transparency = (math.floor(lt * 4) % 2 == 0) and 0 or 0.7
@@ -87,7 +87,7 @@ SCENES = {
 			torchFwd(louna)
 			cam.CFrame = CFrame.lookAt(V(306, 5.5, -3), V(310.5, 4.8, 5))
 		else
-			ghostAt(289.5, 5.2, 0, -math.pi / 2, t)
+			ghostAt(291.5, 5.6, 5.5, yawTo(-3, -3), t)
 			cam.CFrame = shot(V(292, 5, -4), V(287.5, 4.2, 2), V(291, 4.8, -2.5), V(287.5, 4.2, 2), (lt - 2.4) / 2.9)
 		end
 	end,
@@ -95,13 +95,11 @@ SCENES = {
 		place(louna, 299, 0.4, -1.8, 0, {la = 60, ra = 60, le = 40, re = 40, nx = 15})
 		louna:PivotTo(C(299, 0.4 + rig(louna).H, -1.8) * A(0, math.pi, 0)); pose(louna, {la = 60, ra = 60, le = 40, re = 40, nx = 15})
 		ghostAt(301.5, 5.4, 3.2, R(15), t)
-		book.CFrame = C(300, 3.6, 1) * A(R(-70), 0, 0) * A(0, 0, 0)
-		book.CFrame = C(300, 4.2, 0.4) * A(R(25), math.pi, 0)
+		book.CFrame = C(300, 3.4, 0.4) * A(R(-90), 0, 0)
 		if lt < 3.6 then
-			cam.CFrame = shot(V(296, 6.5, 7), V(300.5, 4, 0.5), V(297.5, 6, 6), V(300.5, 4, 0.5), lt / 3.6)
+			cam.CFrame = shot(V(292, 6, 0.5), V(300.5, 4.3, 0.7), V(293.5, 5.6, 0.5), V(300.5, 4.3, 0.7), lt / 3.6)
 		else
-			cam.CFrame = CFrame.lookAt(V(299.4, 5.4, 3.6), V(300, 4.2, 0.4))
-			cam.CFrame = shot(V(303, 6.5, 6), V(300, 4.2, 0.4), V(301.8, 5.8, 4), V(300, 4.4, 0.4), (lt - 3.6) / 3.2)
+			cam.CFrame = shot(V(300.2, 9, -1.2), V(300, 3.4, 0.4), V(300.1, 7, -0.6), V(300, 3.4, 0.4), (lt - 3.6) / 3.2)
 		end
 	end,
 	function(lt, t) -- la maîtresse : vingt sur vingt
