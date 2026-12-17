@@ -1,0 +1,6 @@
+"""rbx_014_maisons (lot Roblox 2, vertical)"""
+LINES = ["Dans ma ville, les maisons déménagent toutes seules. Chaque nuit, pendant qu'on dort.", "Moi, c'est Chloé. Lundi matin, notre maison était à côté de la boulangerie. Pratique.", 'Mardi, elle était au bord de la mer. Papa a pêché depuis la fenêtre de la cuisine.', "Mercredi, elle était en haut de la colline. Une heure pour descendre à l'école.", 'Jeudi, elle était au milieu du rond-point. Les voitures tournaient autour du salon.', 'Alors papa a eu une idée. Il a attaché la maison à un arbre, avec une énorme corde.', "Vendredi soir, on s'est couchés tranquilles. La maison ne pouvait plus partir.", 'Samedi matin, papa a ouvert la porte, tout fier.', "On était au milieu d'une forêt immense.", "La maison n'avait pas bougé. C'est l'arbre qui était rentré chez lui. Avec la maison.", 'Maintenant, on habite chez ses parents. Et ils sont très grands.']
+VDUR = [4.519, 5.146, 5.068, 4.519, 4.441, 5.799, 4.284, 3.396, 2.769, 4.833, 3.788]
+SCENE_DUR = [5.919, 6.746, 6.868, 6.119, 6.241, 7.199, 5.684, 4.796, 4.869, 6.433, 7.688]
+HOOK = 'Dans ma ville, les maisons déménagent toutes seules la nuit…'
+BUBBLES = [(1.0, 4.5, 'Zzz…', 540, 520), (10.12, 12.32, 'Pratique !', 540, 520), (32.89, 35.29, "J'ai une idée !", 540, 520), (39.69, 42.69, 'Zzz…', 540, 520)]

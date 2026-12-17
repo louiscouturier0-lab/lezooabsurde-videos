@@ -1,0 +1,6 @@
+"""rbx_013_feurouge (lot Roblox 2, vertical)"""
+LINES = ['Dans ma ville, il y a un seul feu rouge. Et quand il passe au rouge, il reste rouge trois semaines.', "Moi, c'est Lina. Ce matin-là, je voulais juste acheter du pain, de l'autre côté de la rue.", "Le feu est passé au rouge. Juste devant moi. Tout le monde s'est arrêté.", 'Le premier jour, on a attendu. Le deuxième jour, monsieur Robert a sorti sa tente.', "Au bout d'une semaine, il y avait une boulangerie, une école et un coiffeur. Au bord du passage piéton.", 'Le maire est venu faire un discours. Il a inauguré la place du Feu Rouge.', 'Deux voisins se sont même mariés. Sur le trottoir. En attendant.', 'Et puis un matin, au bout de trois semaines… le petit bonhomme est passé au vert.', 'Tout le monde a couru. On a traversé. Enfin !', "J'ai acheté mon pain. Je me suis retournée pour rentrer chez moi.", 'Le feu était rouge. Rendez-vous dans trois semaines.']
+VDUR = [5.721, 4.911, 4.519, 5.642, 6.113, 4.362, 4.441, 4.989, 3.474, 3.474, 2.926]
+SCENE_DUR = [7.321, 6.011, 5.919, 7.242, 7.913, 5.962, 6.241, 6.589, 5.074, 4.674, 6.826]
+HOOK = 'Dans ma ville, le feu rouge dure trois semaines…'
+BUBBLES = [(43.97, 46.37, 'Oui !', 540, 520), (55.0, 57.6, 'ENFIN !', 540, 500)]
