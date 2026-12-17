@@ -12,6 +12,8 @@ from lib import W, H, FPS, make_chunks, draw_caption, draw_hook, bubble, prog, e
 # zone du viewport Studio dans la capture (fractions de l'écran, panneaux Output/Explorer fermés)
 VP_Y0, VP_Y1 = 118 / 868, 800 / 868
 VP_CX = 694 / 1389
+VERT = False  # True quand on filme directement en 9:16 (Studio > Test > Device Simulator)
+TOP_CUT = 0.045  # vertical : on retire le haut (boutons du menu Roblox) en gardant le 9:16
 
 def probe(path):
     out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
@@ -57,7 +59,9 @@ def detect_vp(path, sw, sh):
             ys, xs = np.where(m)
             VP_Y0, VP_Y1 = ys.min() / h, (ys.max() + 1) / h
             VP_CX = float(os.environ.get('VP_CX', (xs.min() + xs.max() + 1) / 2 / w))  # VP_CX si un panneau masque le bord droit
-            print('viewport :', VP_Y0, VP_Y1, VP_CX)
+            global VERT
+            VERT = (xs.max() + 1 - xs.min()) / max(1, ys.max() + 1 - ys.min()) * (sw / sh) < 0.75  # tournage vertical (simulateur 9:16)
+            print('viewport :', VP_Y0, VP_Y1, VP_CX, 'vertical' if VERT else 'horizontal')
             break
     p.kill()
 
@@ -71,6 +75,8 @@ def main(cap, out, modname, vdir, music):
         t0 = find_clap(cap, sw, sh)
         print('fin du clap :', t0)
         y0, y1 = int(sh * VP_Y0) + 4, int(sh * VP_Y1) - 4
+        if VERT:  # on garde toute l'image filmée, moins une fine bande en haut (icônes Roblox)
+            y0 += int((y1 - y0) * TOP_CUT)
         ch = (y1 - y0) // 2 * 2
         cw = int(ch * 9 / 16) // 2 * 2
         cx = int(sw * VP_CX) - cw // 2
