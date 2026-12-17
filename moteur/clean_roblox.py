@@ -12,6 +12,8 @@ def segment(cap, dur, out):
     t0 = P.find_clap(cap, sw, sh)
     print(cap, 'fin du clap', t0)
     y0, y1 = int(sh * P.VP_Y0) + 4, int(sh * P.VP_Y1) - 4
+    if P.VERT:
+        y0 += int((y1 - y0) * P.TOP_CUT)
     ch = (y1 - y0) // 2 * 2
     cw = int(ch * 9 / 16) // 2 * 2
     cx = int(sw * P.VP_CX) - cw // 2
