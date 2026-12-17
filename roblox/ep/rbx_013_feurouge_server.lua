@@ -57,7 +57,7 @@ local function stall(x, txt, color)
 end
 stall(-2, "BOULAN-\nGERIE", RGB(190, 110, 50))
 local sc = stall(-10, "ÉCOLE", RGB(60, 110, 190))
-part(sc, "Board", V(3, 1.8, 0.2), C(-10, 4.4, -12.7), RGB(30, 60, 40))
+part(sc, "Board", V(3, 1.8, 0.2), C(-10, 5.2, -14.2), RGB(30, 60, 40))
 stall(-18, "COIF-\nFEUR", RGB(200, 70, 140))
 for k = 0, 2 do ball(F, "Bread", V(1.2, 0.5, 0.5), C(-3 + k * 1, 3.1, -11.8), RGB(220, 170, 90)) end
 -- inauguration : plaque + ruban

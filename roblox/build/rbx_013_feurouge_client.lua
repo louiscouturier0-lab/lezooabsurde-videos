@@ -143,10 +143,10 @@ local function lights(m, red)
 		if p:IsA("BasePart") then
 			if p.Name:sub(1, 3) == "Red" then
 				p.Material = red and Enum.Material.Neon or Enum.Material.SmoothPlastic
-				p.Color = red and RGB(255, 45, 45) or RGB(70, 22, 22)
+				p.Color = red and RGB(255, 45, 45) or RGB(40, 16, 16)
 			elseif p.Name:sub(1, 5) == "Green" then
 				p.Material = red and Enum.Material.SmoothPlastic or Enum.Material.Neon
-				p.Color = red and RGB(20, 60, 30) or RGB(60, 255, 110)
+				p.Color = red and RGB(14, 30, 18) or RGB(60, 255, 110)
 			end
 		end
 	end
@@ -218,7 +218,7 @@ SCENES = {
 			local k = clamp((lt - 3.3) / 0.6, 0, 1)
 			tent:PivotTo(C(21, 0.5 - 3.2 * (1 - ease(k)), -10.8))
 			place(robert, 17.9, 0.5, -10, PI, k < 1 and P.hold() or P.cheer(t))
-			cam.CFrame = shot(V(19.8, 3.8, -0.5), V(19.8, 2.6, -10.5), V(19.6, 3.6, -1.5), V(19.6, 2.6, -10.5), (lt - 3) / 4.2)
+			cam.CFrame = shot(V(19.6, 4.4, 0.5), V(19.6, 3.5, -10.5), V(19.5, 4.3, -0.5), V(19.5, 3.5, -10.5), (lt - 3) / 4.2)
 		end
 	end,
 	function(lt, t) -- une boulangerie, une école, un coiffeur
@@ -226,7 +226,7 @@ SCENES = {
 		text(days, "JOUR\n8")
 		place(baker, -2, 0.5, -13.3, PI, talkP(t, P.wave(t)))
 		place(teacher, -10.8, 0.5, -13.3, PI, talkP(t, P.point()))
-		place(pupil, -7.7, 0.5, -11.6, yawTo(-1, -0.4), P.idle(t))
+		place(pupil, -8.0, 0.5, -10.6, yawTo(-1, -0.6), P.idle(t))
 		place(hairM, -18.6, 0.5, -13.3, PI, {ra = 120, re = 90 + 30 * math.sin(t * 12), la = 30})
 		place(xs[3], -16.9, 0.5, -11.4, PI, P.idle(t))
 		if lt < 2.6 then stallShot(-2, lt, 2.6)
@@ -235,7 +235,7 @@ SCENES = {
 	end,
 	function(lt, t) -- le maire inaugure la place du Feu Rouge
 		sig(true)
-		place(mayor, 17.4, 0.5, -10.2, PI, lt < 4.4 and talkP(t, P.point()) or P.cheer(t))
+		place(mayor, 16.8, 0.5, -10.2, PI, lt < 4.4 and talkP(t, P.point()) or P.cheer(t))
 		place(xs[1], 14.6, 0.5, -9.4, yawTo(1, -0.3), lt < 4.4 and P.idle(t) or P.cheer(t + 1))
 		place(xs[4], 22.6, 0.5, -9.6, yawTo(-1, -0.3), lt < 4.4 and P.idle(t + 2) or P.cheer(t + 2))
 		if lt < 4.4 then ribbon:PivotTo(C(19.6, 2.6, -10.6)) end
@@ -274,14 +274,14 @@ SCENES = {
 			local z = lerp(-9.5 - off, z1, ease(k))
 			place(m, x, 0.4, z, PI, run and walkP(t + off, 1.8) or P.cheer(t + off))
 		end
-		runner(lina, 12, 8, 0)
+		runner(lina, 12, 6.2, 0)
 		runner(xs[1], 10.2, 5.6, 0.6)
 		runner(xs[2], 13.9, 5.2, 0.9)
 		runner(robert, 9.6, 3.2, 1.6)
 		runner(mayor, 14.6, 2.8, 1.3)
 		runner(bride, 11.2, 1.6, 2)
 		runner(groom, 12.9, 1.4, 2.2)
-		cam.CFrame = CFrame.lookAt(V(12, 5, 13.6), V(12, 3.4, -2))
+		cam.CFrame = CFrame.lookAt(V(12, 5.2, 14.2), V(12, 3.4, -2))
 	end,
 	function(lt, t) -- j'achète mon pain, je me retourne
 		sig(true)
@@ -289,7 +289,7 @@ SCENES = {
 		if lt < 2.2 then
 			place(lina, 12, 0.5, 10.6, PI, {ra = 70, re = 20})
 			bag:PivotTo(C(12, 3.6, 12) * A(0, R(90), 0))
-			cam.CFrame = CFrame.lookAt(V(16.6, 4.6, 8.8), V(12, 3.8, 12))
+			cam.CFrame = CFrame.lookAt(V(18.6, 4.4, 12), V(12, 3.9, 12))
 		else
 			local k = ease((lt - 2.2) / 1)
 			place(lina, 12, 0.5, 10.6, lerp(PI, 0, k), {ra = 40, re = 60})
