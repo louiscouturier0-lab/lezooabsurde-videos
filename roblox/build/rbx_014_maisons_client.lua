@@ -173,7 +173,7 @@ SCENES = {
 		else
 			place(chloe, -11, 0.5, 12.4, yawTo(-1, 0.3), P.point())
 			place(baker, -20, 0.5, 13.2, 0, P.wave(t))
-			cam.CFrame = shot(V(-9, 10, -17), V(-10, 9, 15), V(-9, 9.5, -14), V(-10, 9, 15), (lt - 2.6) / 4.1)
+			cam.CFrame = shot(V(-12, 10, -16), V(-12, 9, 15), V(-12, 9.5, -13), V(-12, 9, 15), (lt - 2.6) / 4.1)
 		end
 	end,
 	function(lt, t) -- mardi : au bord de la mer ; papa pêche depuis la fenêtre
@@ -187,9 +187,9 @@ SCENES = {
 			rod:PivotTo(C(340.2, 4.9, -0.3) * A(0, R(-40), 0) * A(R(12 + 18 * up), 0, 0))
 			if l > 2.6 then
 				local k = math.min(1, (l - 2.6) / 1.2)
-				fish:PivotTo(C(343.6, 1 + 4 * math.sin(k * PI) * 0.8 + 2 * k, -4.5) * A(R(60 * math.sin(t * 12)), R(40), 0))
+				fish:PivotTo(C(342.3, 1 + 4 * math.sin(k * PI) * 0.8 + 2 * k, -4.5) * A(R(60 * math.sin(t * 12)), R(40), 0))
 			end
-			cam.CFrame = shot(V(336.4, 5.6, -7.6), V(341.2, 5.2, -1.6), V(336.8, 5.5, -6.6), V(341.2, 5.2, -1.6), l / 4.3)
+			cam.CFrame = shot(V(339.4, 5.8, -7.4), V(340.6, 5.4, 0), V(339.6, 5.7, -6.4), V(340.6, 5.4, 0), l / 4.3)
 		end
 	end,
 	function(lt, t) -- mercredi : en haut de la colline ; une heure pour descendre
@@ -224,7 +224,7 @@ SCENES = {
 			cam.CFrame = closeMove(papa, 4.4, 3.3, -0.2, 0.3, lt / 2.8)
 		else
 			place(papa, 9.2, 0.5, -302.6, yawTo(1, 0.3), {la = 120, ra = 120, le = 40, re = 40, wx = -10 * math.abs(math.sin(t * 4))})
-			cam.CFrame = shot(V(13.4, 7, -320), V(13.4, 7, -300), V(13.4, 7, -317), V(13.4, 7, -300), (lt - 2.8) / 4.4)
+			cam.CFrame = shot(V(12.4, 7, -321), V(12.4, 6.5, -300), V(12.4, 7, -318), V(12.4, 6.5, -300), (lt - 2.8) / 4.4)
 		end
 	end,
 	function(lt, t) -- vendredi soir : on dort tranquilles
